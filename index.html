@@ -76,9 +76,8 @@
   #heroCanvas{ position:absolute; inset:0; width:100%; height:100%; opacity:.92; pointer-events:none; }
   .hero-inner{ position:relative; z-index:2; }
   .eyebrow{ text-transform:uppercase; letter-spacing:.14em; font-size:12px; color:var(--accent); font-weight:700; margin:0 0 18px; }
-  h1.name{ font-size:var(--size-hero); line-height:.98; font-weight:900; letter-spacing:-.01em; margin:0 0 20px; text-wrap:balance; }
-  .positioning{ font-size:clamp(18px,2.3vw,24px); max-width:640px; color:var(--ink-muted); line-height:1.5; margin:0 0 30px; font-family:var(--font-serif); font-weight:400; }
-  .hero-links{ display:flex; gap:22px; flex-wrap:wrap; font-size:13.5px; margin-bottom:20px; }
+  h1.name{ font-size:var(--size-hero); line-height:.98; font-weight:900; letter-spacing:-.01em; margin:0; text-wrap:balance; }
+  .hero-links{ display:flex; gap:22px; flex-wrap:wrap; font-size:13.5px; margin:20px 0 20px; }
   .hero-links a{ text-decoration:none; border-bottom:1px solid var(--hairline-strong); padding-bottom:2px; }
   .hero-links a:hover{ border-color:var(--accent); color:var(--accent); }
 
@@ -174,6 +173,18 @@
   .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
   .tag{ font-size:10.5px; padding:3px 8px; border-radius:5px; background:color-mix(in srgb, var(--accent) 10%, var(--surface)); color:var(--accent); font-weight:700; letter-spacing:.02em; }
 
+  /* rotate the canvas palette through project stats + tags for a bit more color */
+  .proj:nth-of-type(5n+1) .num b{ color:var(--c1); }
+  .proj:nth-of-type(5n+1) .tag{ background:color-mix(in srgb, var(--c1) 12%, var(--surface)); color:var(--c1); }
+  .proj:nth-of-type(5n+2) .num b{ color:var(--c2); }
+  .proj:nth-of-type(5n+2) .tag{ background:color-mix(in srgb, var(--c2) 12%, var(--surface)); color:var(--c2); }
+  .proj:nth-of-type(5n+3) .num b{ color:var(--c3); }
+  .proj:nth-of-type(5n+3) .tag{ background:color-mix(in srgb, var(--c3) 12%, var(--surface)); color:var(--c3); }
+  .proj:nth-of-type(5n+4) .num b{ color:var(--c4); }
+  .proj:nth-of-type(5n+4) .tag{ background:color-mix(in srgb, var(--c4) 12%, var(--surface)); color:var(--c4); }
+  .proj:nth-of-type(5n+5) .num b{ color:var(--c5); }
+  .proj:nth-of-type(5n+5) .tag{ background:color-mix(in srgb, var(--c5) 12%, var(--surface)); color:var(--c5); }
+
   details.story{ margin-top:4px; }
   details.story summary{ cursor:pointer; font-size:12px; font-weight:700; letter-spacing:.05em; color:var(--ink-muted); list-style:none; }
   details.story summary::-webkit-details-marker{ display:none; }
@@ -188,12 +199,17 @@
   .wire .skill{ font-weight:700; }
   .wire .tools{ color:var(--ink-faint); font-size:12px; }
   .wire .proof{ color:var(--accent); font-size:12px; }
+  .wire:nth-of-type(5n+1) .proof{ color:var(--c1); }
+  .wire:nth-of-type(5n+2) .proof{ color:var(--c2); }
+  .wire:nth-of-type(5n+3) .proof{ color:var(--c3); }
+  .wire:nth-of-type(5n+4) .proof{ color:var(--c4); }
+  .wire:nth-of-type(5n+5) .proof{ color:var(--c5); }
   @media (max-width:700px){ .wire{ grid-template-columns:1fr; gap:3px; padding:14px 0; } }
 
   /* ---------- publications ---------- */
   .pub{ font-size:14px; line-height:1.65; max-width:var(--width-prose); }
-  .certs{ margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
-  .cert{ font-size:12px; border:1px solid var(--hairline-strong); border-radius:99px; padding:5px 12px; color:var(--ink-muted); }
+  .pub a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline-strong); }
+  .pub a:hover{ border-color:var(--accent); }
 
   .certgroup{ margin-bottom:26px; padding-bottom:22px; border-bottom:1px solid var(--hairline); }
   .certgroup-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
@@ -203,16 +219,6 @@
   @media (max-width:600px){ .certgroup-list{ grid-template-columns:1fr; } }
   .certgroup-list li{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--ink-muted); padding-top:6px; border-top:1px solid var(--hairline); }
   .certgroup-list li span{ font-size:11px; color:var(--ink-faint); flex:none; }
-
-  /* ---------- receipts ---------- */
-  .thesis{ font-size:15px; max-width:var(--width-prose); color:var(--ink-muted); margin:0 0 30px; font-family:var(--font-serif); }
-  .facts{ display:grid; grid-template-columns:repeat(2,1fr); gap:0; }
-  @media (max-width:640px){ .facts{ grid-template-columns:1fr; } }
-  .fact{ padding:14px 20px 14px 0; border-top:1px solid var(--hairline); }
-  .fact:nth-child(-n+2){ border-top:none; }
-  .fact .k{ display:block; font-size:10.5px; letter-spacing:.06em; color:var(--ink-faint); margin-bottom:4px; }
-  .fact .v{ display:block; font-size:15px; font-weight:700; color:var(--accent); margin-bottom:3px; }
-  .fact .n{ display:block; font-size:12px; color:var(--ink-faint); }
 
   footer{ padding:60px 0 90px; }
   .foot-links{ display:flex; gap:22px; flex-wrap:wrap; font-size:13.5px; margin-bottom:14px; }
@@ -235,7 +241,6 @@
   <a href="#projects" aria-label="Projects"></a>
   <a href="#education" aria-label="Education"></a>
   <a href="#competencies" aria-label="Competencies"></a>
-  <a href="#receipts" aria-label="Receipts"></a>
 </nav>
 
 <div class="hero" id="top">
@@ -243,7 +248,6 @@
   <div class="wrap hero-inner">
     <p class="eyebrow mono">MSE DATA SCIENCE · UNIVERSITY OF PENNSYLVANIA</p>
     <h1 class="name" id="heroName">Ria Kundra</h1>
-    <p class="positioning">MSE Data Science student at Penn. I work the full pipeline — raw data to models that hold up outside a notebook — across healthcare, finance, and government.</p>
     <div class="hero-links mono">
       <a href="mailto:kundra12@engineering.upenn.edu">EMAIL</a>
       <a href="https://www.linkedin.com/in/ria-kundra-2202261b1/" target="_blank" rel="noopener">LINKEDIN</a>
@@ -281,13 +285,13 @@
   </section>
 
   <section id="experience">
-    <div class="sec-head rv"><h2>Experience</h2><span class="sec-tag mono">reverse-chronological, receipts inline</span></div>
+    <div class="sec-head rv"><h2>Experience</h2></div>
 
     <div class="role rv">
       <div class="role-when mono">JUN — AUG 2026</div>
       <div>
         <p class="role-org">Johnson &amp; Johnson MedTech</p>
-        <p class="role-title">Clinical Data Analytics AI Intern</p>
+        <p class="role-title">Clinical Data Analytics AI Intern · United States</p>
         <ul>
           <li>Built new features into the <b>EDISONS</b> R Shiny dashboard that clinical data managers use to review data across multiple concurrent clinical studies — a tool teams work in daily, not a one-off report</li>
           <li>Replaced manual data quality checks with automated validation and anomaly-detection workflows, cutting the time clinical reviewers spent catching errors by hand</li>
@@ -367,7 +371,7 @@
   </div>
 
   <section id="education">
-    <div class="sec-head rv"><h2>Education</h2><span class="sec-tag mono">two systems, two grading scales</span></div>
+    <div class="sec-head rv"><h2>Education</h2></div>
     <div class="edu rv" id="eduPenn" tabindex="0" role="button" aria-expanded="false">
       <span class="edu-mark" aria-hidden="true"><img src="logos/upenn.svg" alt=""></span>
       <div class="edu-body">
@@ -402,11 +406,11 @@
   </section>
 
   <section id="projects">
-    <div class="sec-head rv"><h2>Projects</h2><span class="sec-tag mono">metrics inline · full story on request</span></div>
+    <div class="sec-head rv"><h2>Projects</h2></div>
 
     <article class="proj rv">
       <div class="proj-head"><h3><a href="https://github.com/riakundra-12/Ride-Booking-Outcome-Prediction" target="_blank" rel="noopener">Ride Booking Outcome Prediction ↗</a></h3></div>
-      <p class="proj-desc">XGBoost pipeline predicting outcomes for 148K+ ride bookings, with feature engineering and SMOTE to correct a skewed outcome class.</p>
+      <p class="proj-desc">XGBoost pipeline predicting ride-booking outcomes across 148K+ trips — engineered features from raw trip data and applied SMOTE to correct a heavily skewed outcome class, rather than letting the model default to the majority class.</p>
       <div class="nums mono"><div class="num">ACCURACY<b class="cnt">99.7%</b></div><div class="num">ROC-AUC<b class="cnt">0.9996</b></div><div class="num">ROWS<b class="cnt">148K+</b></div></div>
       <div class="tags"><span class="tag">XGBoost</span><span class="tag">SMOTE</span><span class="tag">Python</span></div>
       <details class="story"><summary class="mono">FULL STORY <span class="chev">↓</span></summary>
@@ -419,7 +423,7 @@
 
     <article class="proj rv">
       <div class="proj-head"><h3><a href="https://github.com/riakundra-12/Diabetes-Risk-Prediction" target="_blank" rel="noopener">Diabetes Risk Prediction ↗</a></h3></div>
-      <p class="proj-desc">Six models compared on the CDC BRFSS survey to screen for diabetes risk, class-weighted for a 13.9% positive rate, tuned to prioritize recall over raw accuracy.</p>
+      <p class="proj-desc">Compared six modeling approaches — from logistic regression to XGBoost — on the CDC BRFSS survey to screen for diabetes risk, class-weighting for a 13.9% positive rate and tuning for recall over raw accuracy, since a missed at-risk case costs more than a false alarm.</p>
       <div class="nums mono"><div class="num">RESPONDENTS<b class="cnt">253K</b></div><div class="num">MODELS COMPARED<b class="cnt">6</b></div><div class="num">POSITIVE RATE<b class="cnt">13.9%</b></div></div>
       <div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Class imbalance</span></div>
       <details class="story"><summary class="mono">FULL STORY <span class="chev">↓</span></summary>
@@ -432,7 +436,7 @@
 
     <article class="proj rv">
       <div class="proj-head"><h3>Smart Food Insights</h3><span class="tag" style="background:none;border:1px solid var(--hairline-strong);color:var(--ink-faint)">CV · DEEP LEARNING</span></div>
-      <p class="proj-desc">End-to-end computer vision pipeline — YOLO, Vision Transformers, CLIP, plus generative AI tooling — built for allergen detection.</p>
+      <p class="proj-desc">Built an end-to-end computer vision pipeline for allergen detection — YOLO for object detection, Vision Transformers and CLIP for classification and image-text matching, plus generative AI tooling for data augmentation — designed to run as a repeatable pipeline, not a one-off notebook experiment.</p>
       <div class="nums mono"><div class="num">mAP<b class="cnt">92%</b></div><div class="num">IMAGES<b class="cnt">50K+</b></div></div>
       <div class="tags"><span class="tag">YOLO</span><span class="tag">ViT</span><span class="tag">CLIP</span></div>
       <details class="story"><summary class="mono">FULL STORY <span class="chev">↓</span></summary>
@@ -445,7 +449,7 @@
 
     <article class="proj rv">
       <div class="proj-head"><h3><a href="https://github.com/riakundra-12/ETL-Pipeline-with-Delta-Lake-in-Databricks" target="_blank" rel="noopener">Delta Lake Analytics Platform ↗</a></h3></div>
-      <p class="proj-desc">Spark-based lakehouse architecture with Delta Lake — ACID transactions, schema enforcement, time-travel, versioned datasets.</p>
+      <p class="proj-desc">Designed a Spark-based lakehouse on Delta Lake to make batch analytics and ML feature pipelines reproducible — ACID transactions and schema enforcement to keep the data trustworthy, time-travel and dataset versioning so any experiment can be re-run against the exact data it was trained on.</p>
       <div class="nums mono"><div class="num">TRANSACTIONS<b>ACID</b></div><div class="num">DATASETS<b>versioned</b></div></div>
       <div class="tags"><span class="tag">Spark</span><span class="tag">Delta Lake</span></div>
       <details class="story"><summary class="mono">FULL STORY <span class="chev">↓</span></summary>
@@ -457,7 +461,7 @@
 
     <article class="proj rv">
       <div class="proj-head"><h3>MedPredict</h3></div>
-      <p class="proj-desc">Healthcare cost prediction using Random Forest and XGBoost, with feature engineering and cross-validation.</p>
+      <p class="proj-desc">Predicted healthcare costs by comparing Random Forest and XGBoost, with feature engineering to surface the strongest cost drivers and cross-validation to confirm the accuracy lift held up out of sample.</p>
       <div class="nums mono"><div class="num">ACCURACY LIFT<b class="cnt">+15%</b></div></div>
       <div class="tags"><span class="tag">Random Forest</span><span class="tag">XGBoost</span></div>
     </article>
@@ -465,7 +469,7 @@
   </section>
 
   <section id="competencies">
-    <div class="sec-head rv"><h2>Competencies</h2><span class="sec-tag mono">claims wired to receipts</span></div>
+    <div class="sec-head rv"><h2>Competencies</h2></div>
     <div class="wire rv"><span class="skill">Machine Learning</span><span class="tools mono">XGBoost · scikit-learn · SMOTE</span><span class="proof mono">→ Ride Booking: 0.9996 ROC-AUC · Diabetes Risk: 6-model comparison</span></div>
     <div class="wire rv"><span class="skill">Computer Vision</span><span class="tools mono">YOLO · ViT · CLIP</span><span class="proof mono">→ Smart Food Insights: 92% mAP, 50K+ images</span></div>
     <div class="wire rv"><span class="skill">Data Engineering</span><span class="tools mono">Databricks · Spark · Delta Lake</span><span class="proof mono">→ Veersa: 15+ pipelines, 10M+ records/day</span></div>
@@ -476,7 +480,7 @@
 
   <section id="publications">
     <div class="sec-head rv"><h2>Publications</h2><span class="sec-tag mono">peer-reviewed</span></div>
-    <p class="pub rv"><b>Assessing the Efficiency of Gradient Descent Variants in Training Neural Networks</b> — Darpan International Research Analysis. Empirical comparison of GD, Adam, RMSProp and Momentum optimizers, analyzing convergence behavior, training stability, and generalization performance.</p>
+    <p class="pub rv">Kundra, R., &amp; Ojaswi. &ldquo;Assessing the Efficiency of Gradient Descent Variants in Training Neural Networks.&rdquo; <span class="serif" style="font-style:italic;">Darpan International Research Analysis</span>, vol. 12, no. 3, pp. 596&ndash;604, Sep. 2024. <a href="https://doi.org/10.36676/dira.v12.i3.114" target="_blank" rel="noopener" class="mono">DOI: 10.36676/dira.v12.i3.114</a></p>
   </section>
 
   <section id="certifications">
@@ -505,21 +509,13 @@
       </ul>
     </div>
 
-    <div class="certs rv">
-      <span class="cert">NPTEL Cloud Computing</span>
-      <span class="cert">Data Structures &amp; Algorithms in C++ — Coding Blocks</span>
-      <span class="cert">Robot Localization with Python &amp; Particle Filters — Coursera</span>
-    </div>
-  </section>
-
-  <section id="receipts">
-    <div class="sec-head rv"><h2>Receipts</h2><span class="sec-tag mono">the page, held to its own standard</span></div>
-    <p class="thesis rv">Every number above — <span class="mono">99.7%</span>, <span class="mono">10M+</span>, <span class="mono">45%</span> — is copied as-written from the underlying project, nothing rounded up. Here's what this page itself actually costs to run.</p>
-    <div class="facts">
-      <div class="fact rv"><span class="k mono">FORMAT</span><span class="v mono">single HTML file, ~29 KB</span><span class="n">no build step for this draft</span></div>
-      <div class="fact rv"><span class="k mono">WEBFONT BYTES</span><span class="v mono">0</span><span class="n">system fonts only</span></div>
-      <div class="fact rv"><span class="k mono">JS FRAMEWORKS</span><span class="v mono">0</span><span class="n">hand-rolled canvas + vanilla JS</span></div>
-      <div class="fact rv"><span class="k mono">COOKIES · TRACKERS</span><span class="v mono">0 · 0</span><span class="n">nothing to consent to</span></div>
+    <div class="certgroup rv" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
+      <div class="certgroup-head"><b>Additional Certifications</b><span class="mono">3</span></div>
+      <ul class="certgroup-list mono">
+        <li>NPTEL Cloud Computing <span>NPTEL</span></li>
+        <li>Data Structures &amp; Algorithms in C++ <span>Coding Blocks</span></li>
+        <li>Robot Localization with Python &amp; Particle Filters <span>Coursera</span></li>
+      </ul>
     </div>
   </section>
 
@@ -530,7 +526,7 @@
       <a href="https://github.com/riakundra-12" target="_blank" rel="noopener">GitHub</a>
       <a href="resume.pdf" target="_blank" rel="noopener">Download CV</a>
     </div>
-    <p class="foot-note rv">Philadelphia, PA · Phone and street address left off on purpose — say the word if you want either back in.</p>
+    <p class="foot-note rv">Philadelphia, PA</p>
   </footer>
 
 </div>
