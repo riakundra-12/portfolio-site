@@ -89,6 +89,12 @@
   .seq{ display:flex; }
   .seq span{ display:inline-flex; align-items:center; gap:10px; padding:11px 22px; font-size:11.5px; letter-spacing:.05em; white-space:nowrap; color:var(--ink-muted); }
   .seq b{ color:var(--accent); font-weight:700; }
+  .seq span:nth-child(6n+1) b{ color:var(--c1); }
+  .seq span:nth-child(6n+2) b{ color:var(--c2); }
+  .seq span:nth-child(6n+3) b{ color:var(--c3); }
+  .seq span:nth-child(6n+4) b{ color:var(--c4); }
+  .seq span:nth-child(6n+5) b{ color:var(--c5); }
+  .seq span:nth-child(6n+6) b{ color:var(--c1); }
 
   /* ---------- section shell ---------- */
   section{ padding:60px 0; border-top:1px solid var(--hairline); }
@@ -98,7 +104,6 @@
 
   /* ---------- now ---------- */
   .now-line{ font-size:17px; line-height:1.65; max-width:var(--width-prose); }
-  .now-line .dot{ display:inline-block; width:8px; height:8px; border-radius:99px; background:var(--accent); margin-right:10px; vertical-align:middle; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
 
   /* ---------- experience ---------- */
   .role{ display:grid; grid-template-columns:150px 1fr; gap:24px; padding:24px 0; border-top:1px solid var(--hairline); }
@@ -111,21 +116,28 @@
   .role li b{ color:var(--accent); font-weight:700; }
   .role-note{ font-size:13.5px; color:var(--ink-faint); font-family:var(--font-serif); font-style:italic; margin:0; }
   @media (max-width:600px){ .role{ grid-template-columns:1fr; gap:6px; } }
+  .role:nth-of-type(4n+1) .role-org{ color:var(--c1); }
+  .role:nth-of-type(4n+2) .role-org{ color:var(--c2); }
+  .role:nth-of-type(4n+3) .role-org{ color:var(--c3); }
+  .role:nth-of-type(4n+4) .role-org{ color:var(--c4); }
 
   .offclock{ padding-top:24px; border-top:1px solid var(--hairline); }
   .offclock-label{ font-size:10.5px; letter-spacing:.1em; color:var(--ink-faint); margin:0 0 12px; }
-  .offclock-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
-  .offclock-list li{ font-size:12.5px; }
+  .offclock-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:700px){ .offclock-list{ grid-template-columns:1fr; } }
+  .ocbox{ border:1px solid var(--hairline); border-radius:10px; padding:14px 16px; font-size:12.5px; transition:border-color .2s ease, box-shadow .2s ease; }
+  .ocbox:hover{ border-color:var(--hairline-strong); box-shadow:var(--shadow); }
+  details.oc summary{ list-style:none; cursor:pointer; }
+  details.oc summary::-webkit-details-marker{ display:none; }
   .oc-head{ color:var(--ink-muted); }
   .oc-head b{ color:var(--ink); font-weight:700; }
   .oc-head span{ color:var(--ink-faint); margin-left:6px; }
-  .oc-desc{ margin:4px 0 0; font-family:var(--font-sans); font-size:13px; color:var(--ink-muted); line-height:1.5; max-width:var(--width-prose); }
-
-  /* ---------- drift ambient labels ---------- */
-  .drift{ position:relative; height:56px; overflow:hidden; }
-  .drift span{ position:absolute; top:var(--y); left:0; font-size:11px; color:var(--ink-faint); opacity:.4; white-space:nowrap; animation:driftmove 26s linear infinite; animation-delay:calc(var(--i) * -8s); }
-  @keyframes driftmove{ from{ transform:translateX(-10%); } to{ transform:translateX(110vw); } }
-  @media (prefers-reduced-motion: reduce){ .drift{ display:none; } }
+  .oc-desc{ margin:8px 0 0; padding-top:8px; border-top:1px solid var(--hairline); font-family:var(--font-sans); font-size:13px; color:var(--ink-muted); line-height:1.5; }
+  .offclock-list li:nth-child(5n+1) .oc-head b{ color:var(--c1); }
+  .offclock-list li:nth-child(5n+2) .oc-head b{ color:var(--c2); }
+  .offclock-list li:nth-child(5n+3) .oc-head b{ color:var(--c3); }
+  .offclock-list li:nth-child(5n+4) .oc-head b{ color:var(--c4); }
+  .offclock-list li:nth-child(5n+5) .oc-head b{ color:var(--c5); }
 
   /* ---------- details chevron ---------- */
   .chev{ display:inline-block; transition:transform .25s ease; margin-left:2px; }
@@ -156,6 +168,8 @@
   .edu-top{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .edu-school{ font-weight:800; font-size:16.5px; }
   .edu-gpa{ font-size:12.5px; color:var(--accent); font-weight:700; }
+  .edu:nth-of-type(2n+1) .edu-gpa{ color:var(--c1); }
+  .edu:nth-of-type(2n+2) .edu-gpa{ color:var(--c2); }
   .edu-deg{ color:var(--ink-muted); font-size:13.5px; margin:2px 0 10px; }
   .edu-detail{ font-size:13.5px; color:var(--ink-muted); line-height:1.6; }
 
@@ -194,31 +208,40 @@
   .storybody b{ color:var(--ink); }
 
   /* ---------- competencies ---------- */
-  .wire{ display:grid; grid-template-columns:1.1fr 1.4fr 1.6fr; gap:12px; padding:13px 0; border-top:1px solid var(--hairline); font-size:13.5px; align-items:baseline; }
-  .wire:first-child{ border-top:none; }
-  .wire .skill{ font-weight:700; }
-  .wire .tools{ color:var(--ink-faint); font-size:12px; }
-  .wire .proof{ color:var(--accent); font-size:12px; }
+  .wiregrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:700px){ .wiregrid{ grid-template-columns:1fr; } }
+  .wire{ border:1px solid var(--hairline); border-radius:10px; padding:16px 18px; transition:border-color .2s ease, box-shadow .2s ease; }
+  .wire:hover{ border-color:var(--hairline-strong); box-shadow:var(--shadow); }
+  .wire summary{ list-style:none; cursor:pointer; font-size:13.5px; }
+  .wire summary::-webkit-details-marker{ display:none; }
+  .wire .skill{ font-weight:700; display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .wire .tools{ display:block; color:var(--ink-faint); font-size:12px; margin-top:6px; }
+  .wire .proof{ display:block; color:var(--accent); font-size:12px; margin-top:8px; }
+  .wire .more{ margin:12px 0 0; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--ink-muted); line-height:1.55; }
   .wire:nth-of-type(5n+1) .proof{ color:var(--c1); }
   .wire:nth-of-type(5n+2) .proof{ color:var(--c2); }
   .wire:nth-of-type(5n+3) .proof{ color:var(--c3); }
   .wire:nth-of-type(5n+4) .proof{ color:var(--c4); }
   .wire:nth-of-type(5n+5) .proof{ color:var(--c5); }
-  @media (max-width:700px){ .wire{ grid-template-columns:1fr; gap:3px; padding:14px 0; } }
 
   /* ---------- publications ---------- */
   .pub{ font-size:14px; line-height:1.65; max-width:var(--width-prose); }
   .pub a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline-strong); }
   .pub a:hover{ border-color:var(--accent); }
 
-  .certgroup{ margin-bottom:26px; padding-bottom:22px; border-bottom:1px solid var(--hairline); }
-  .certgroup-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .certgroup{ margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--hairline); }
+  .certgroup summary{ list-style:none; cursor:pointer; }
+  .certgroup summary::-webkit-details-marker{ display:none; }
+  .certgroup-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
   .certgroup-head b{ font-size:14.5px; font-weight:800; }
   .certgroup-head span{ font-size:11px; color:var(--ink-faint); }
-  .certgroup-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:7px 24px; }
+  .certgroup-list{ list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:7px 24px; }
   @media (max-width:600px){ .certgroup-list{ grid-template-columns:1fr; } }
   .certgroup-list li{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--ink-muted); padding-top:6px; border-top:1px solid var(--hairline); }
   .certgroup-list li span{ font-size:11px; color:var(--ink-faint); flex:none; }
+  .certgroup:nth-of-type(3n+1) .certgroup-head b{ color:var(--c1); }
+  .certgroup:nth-of-type(3n+2) .certgroup-head b{ color:var(--c2); }
+  .certgroup:nth-of-type(3n+3) .certgroup-head b{ color:var(--c3); }
 
   footer{ padding:60px 0 90px; }
   .foot-links{ display:flex; gap:22px; flex-wrap:wrap; font-size:13.5px; margin-bottom:14px; }
@@ -281,7 +304,7 @@
 <div class="wrap">
 
   <section id="now">
-    <p class="now-line rv"><span class="dot"></span>Second-year MSE in Data Science at Penn (3.77 GPA), TA-ing Linear Algebra and Theory of Computation, coming off a summer as a Clinical Data Analytics AI Intern at Johnson &amp; Johnson MedTech.</p>
+    <p class="now-line rv">I'm a second-year MSE candidate in Data Science at the University of Pennsylvania (3.77 GPA), currently TA-ing Linear Algebra and Theory of Computation. My background spans data engineering and applied ML — from shipping 15+ production pipelines processing 10M+ records a day at Veersa Technologies, to spending this past summer as a Clinical Data Analytics AI Intern at Johnson &amp; Johnson MedTech, building dashboard features that clinical teams use daily to review data across regulated healthcare studies. I care about work that holds up under real use, not just in a notebook — and I'm now looking for full-time Data Science roles starting 2027.</p>
   </section>
 
   <section id="experience">
@@ -297,7 +320,9 @@
           <li>Replaced manual data quality checks with automated validation and anomaly-detection workflows, cutting the time clinical reviewers spent catching errors by hand</li>
           <li>Worked directly with clinical data managers and cross-functional engineering teams via Git/Bitbucket to ship dashboard enhancements that were production-ready from day one</li>
         </ul>
-        <p class="role-note">Regulated healthcare data — every change goes through clinical review, not just code review.</p>
+        <details class="story"><summary class="mono">WHY IT MATTERED <span class="chev">↓</span></summary>
+          <div class="storybody"><p class="role-note" style="font-size:14px;">Regulated healthcare data — every change goes through clinical review, not just code review.</p></div>
+        </details>
       </div>
     </div>
 
@@ -311,7 +336,9 @@
           <li>Built Python-based data validation and quality frameworks with automated checks running on every pipeline, holding downstream analytics and ML workflows to <b>99%</b> data integrity instead of catching issues after the fact</li>
           <li>Worked directly with analytics and business stakeholders to shape the datasets feeding their forecasting and reporting — validating not just that the pipeline ran, but that the numbers coming out were the ones the business actually needed</li>
         </ul>
-        <p class="role-note">Where correctness became a metric, not an assumption — validation on every pipeline, not just the ones that broke.</p>
+        <details class="story"><summary class="mono">WHY IT MATTERED <span class="chev">↓</span></summary>
+          <div class="storybody"><p class="role-note" style="font-size:14px;">Where correctness became a metric, not an assumption — validation on every pipeline, not just the ones that broke.</p></div>
+        </details>
       </div>
     </div>
 
@@ -342,33 +369,36 @@
     <div class="offclock rv">
       <p class="offclock-label mono">OFF THE CLOCK</p>
       <ul class="offclock-list">
-        <li>
+        <li class="ocbox">
           <div class="oc-head mono"><b>Communications Chair</b> · Rangoli — The South Asian Association at Penn <span>Aug 2025 – Present</span></div>
         </li>
-        <li>
-          <div class="oc-head mono"><b>General Secretary</b> · IEEE MSIT <span>Jan – Jul 2024</span></div>
-          <p class="oc-desc">Oversaw daily operations of the organization — event coordination, member communications, and financial oversight — while leading a team and representing the org at college functions.</p>
+        <li class="ocbox">
+          <details class="oc">
+            <summary class="oc-head mono"><b>General Secretary</b> · IEEE MSIT <span>Jan – Jul 2024</span> <span class="chev">↓</span></summary>
+            <p class="oc-desc">Oversaw daily operations of the organization — event coordination, member communications, and financial oversight — while leading a team and representing the org at college functions.</p>
+          </details>
         </li>
-        <li>
-          <div class="oc-head mono"><b>Content Head</b> · National Service Scheme <span>Aug 2023 – Aug 2024</span></div>
-          <p class="oc-desc">Created content documenting community-service initiatives and volunteer drives, helping recruit and keep student volunteers engaged.</p>
+        <li class="ocbox">
+          <details class="oc">
+            <summary class="oc-head mono"><b>Content Head</b> · National Service Scheme <span>Aug 2023 – Aug 2024</span> <span class="chev">↓</span></summary>
+            <p class="oc-desc">Created content documenting community-service initiatives and volunteer drives, helping recruit and keep student volunteers engaged.</p>
+          </details>
         </li>
-        <li>
-          <div class="oc-head mono"><b>Executive Head, Content &amp; Internal Affairs</b> · eCell MSIT <span>Jul 2023 – Jul 2024</span></div>
-          <p class="oc-desc">Owned content strategy across the org's website, blog, and social platforms; authored technical articles that drove significant engagement.</p>
+        <li class="ocbox">
+          <details class="oc">
+            <summary class="oc-head mono"><b>Executive Head, Content &amp; Internal Affairs</b> · eCell MSIT <span>Jul 2023 – Jul 2024</span> <span class="chev">↓</span></summary>
+            <p class="oc-desc">Owned content strategy across the org's website, blog, and social platforms; authored technical articles that drove significant engagement.</p>
+          </details>
         </li>
-        <li>
-          <div class="oc-head mono"><b>Content Editor</b> · Hult Prize MSIT <span>Jun – Dec 2022</span></div>
-          <p class="oc-desc">Edited and produced promotional content for the campus Hult Prize challenge, supporting outreach for info sessions and competition rounds.</p>
+        <li class="ocbox">
+          <details class="oc">
+            <summary class="oc-head mono"><b>Content Editor</b> · Hult Prize MSIT <span>Jun – Dec 2022</span> <span class="chev">↓</span></summary>
+            <p class="oc-desc">Edited and produced promotional content for the campus Hult Prize challenge, supporting outreach for info sessions and competition rounds.</p>
+          </details>
         </li>
       </ul>
     </div>
   </section>
-
-  <div class="drift" aria-hidden="true">
-    <span class="mono" style="--i:0; --y:10%">ride_bookings.csv · 148K+ rows ◆</span>
-    <span class="mono" style="--i:1; --y:60%">{ "roc_auc": 0.9996 } ◆</span>
-  </div>
 
   <section id="education">
     <div class="sec-head rv"><h2>Education</h2></div>
@@ -470,12 +500,32 @@
 
   <section id="competencies">
     <div class="sec-head rv"><h2>Competencies</h2></div>
-    <div class="wire rv"><span class="skill">Machine Learning</span><span class="tools mono">XGBoost · scikit-learn · SMOTE</span><span class="proof mono">→ Ride Booking: 0.9996 ROC-AUC · Diabetes Risk: 6-model comparison</span></div>
-    <div class="wire rv"><span class="skill">Computer Vision</span><span class="tools mono">YOLO · ViT · CLIP</span><span class="proof mono">→ Smart Food Insights: 92% mAP, 50K+ images</span></div>
-    <div class="wire rv"><span class="skill">Data Engineering</span><span class="tools mono">Databricks · Spark · Delta Lake</span><span class="proof mono">→ Veersa: 15+ pipelines, 10M+ records/day</span></div>
-    <div class="wire rv"><span class="skill">Cloud &amp; MLOps</span><span class="tools mono">AWS · GCP · Docker · MLflow</span><span class="proof mono">→ production pipelines at Veersa &amp; J&amp;J MedTech</span></div>
-    <div class="wire rv"><span class="skill">Dashboards &amp; BI</span><span class="tools mono">Power BI · R Shiny · Plotly</span><span class="proof mono">→ J&amp;J EDISONS · EY: 500K+ records · NIC: 100K+ records</span></div>
-    <div class="wire rv"><span class="skill">SQL &amp; Big Data</span><span class="tools mono">PostgreSQL · MySQL · Spark</span><span class="proof mono">→ Veersa, Delta Lake Analytics Platform</span></div>
+    <div class="wiregrid">
+      <details class="wire rv">
+        <summary><span class="skill">Machine Learning <span class="chev">↓</span></span><span class="tools mono">XGBoost · scikit-learn · SMOTE</span><span class="proof mono">→ Ride Booking: 0.9996 ROC-AUC · Diabetes Risk: 6-model comparison</span></summary>
+        <p class="more">Comfortable moving from linear baselines to gradient-boosted and neural models, and picking the metric that actually matters for the problem — recall over accuracy when a miss costs more than a false alarm.</p>
+      </details>
+      <details class="wire rv">
+        <summary><span class="skill">Computer Vision <span class="chev">↓</span></span><span class="tools mono">YOLO · ViT · CLIP</span><span class="proof mono">→ Smart Food Insights: 92% mAP, 50K+ images</span></summary>
+        <p class="more">End-to-end pipeline ownership — detection, classification, and image-text matching built as one repeatable pipeline, not a one-off notebook run.</p>
+      </details>
+      <details class="wire rv">
+        <summary><span class="skill">Data Engineering <span class="chev">↓</span></span><span class="tools mono">Databricks · Spark · Delta Lake</span><span class="proof mono">→ Veersa: 15+ pipelines, 10M+ records/day</span></summary>
+        <p class="more">Pipelines built to hold up at scale — schema enforcement, automated validation, and versioned datasets so experiments stay reproducible.</p>
+      </details>
+      <details class="wire rv">
+        <summary><span class="skill">Cloud &amp; MLOps <span class="chev">↓</span></span><span class="tools mono">AWS · GCP · Docker · MLflow</span><span class="proof mono">→ production pipelines at Veersa &amp; J&amp;J MedTech</span></summary>
+        <p class="more">Shipped work that lives in production, not just a notebook — containerized and tracked across two internships with different infrastructure stacks.</p>
+      </details>
+      <details class="wire rv">
+        <summary><span class="skill">Dashboards &amp; BI <span class="chev">↓</span></span><span class="tools mono">Power BI · R Shiny · Plotly</span><span class="proof mono">→ J&amp;J EDISONS · EY: 500K+ records · NIC: 100K+ records</span></summary>
+        <p class="more">Dashboards built for the person using them daily — drill-down navigation, not a static chart, across clinical, financial, and civic datasets.</p>
+      </details>
+      <details class="wire rv">
+        <summary><span class="skill">SQL &amp; Big Data <span class="chev">↓</span></span><span class="tools mono">PostgreSQL · MySQL · Spark</span><span class="proof mono">→ Veersa, Delta Lake Analytics Platform</span></summary>
+        <p class="more">Comfortable on both sides — writing the query and building the pipeline that feeds it, at row counts where a bad query actually costs time.</p>
+      </details>
+    </div>
   </section>
 
   <section id="publications">
@@ -486,8 +536,8 @@
   <section id="certifications">
     <div class="sec-head rv"><h2>Certifications</h2><span class="sec-tag mono">credentialed</span></div>
 
-    <div class="certgroup rv">
-      <div class="certgroup-head"><b>IBM Data Science Professional Certificate</b><span class="mono">8 courses · Mar–Nov 2024</span></div>
+    <details class="certgroup rv">
+      <summary class="certgroup-head"><b>IBM Data Science Professional Certificate</b><span class="mono">8 courses · Mar–Nov 2024 <span class="chev">↓</span></span></summary>
       <ul class="certgroup-list mono">
         <li>What is Data Science? <span>Mar 2024</span></li>
         <li>Tools for Data Science <span>Mar 2024</span></li>
@@ -498,25 +548,25 @@
         <li>Data Visualization with Python <span>Oct 2024</span></li>
         <li>Machine Learning with Python <span>Nov 2024</span></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="certgroup rv">
-      <div class="certgroup-head"><b>Microsoft Data Analyst Associate (Power BI)</b><span class="mono">3 courses · Apr–Jul 2025</span></div>
+    <details class="certgroup rv">
+      <summary class="certgroup-head"><b>Microsoft Data Analyst Associate (Power BI)</b><span class="mono">3 courses · Apr–Jul 2025 <span class="chev">↓</span></span></summary>
       <ul class="certgroup-list mono">
         <li>Preparing Data for Analysis with Microsoft Excel <span>Apr 2025</span></li>
         <li>Harnessing the Power of Data with Power BI <span>Apr 2025</span></li>
         <li>Extract, Transform and Load Data in Power BI <span>Jul 2025</span></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="certgroup rv" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
-      <div class="certgroup-head"><b>Additional Certifications</b><span class="mono">3</span></div>
+    <details class="certgroup rv" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
+      <summary class="certgroup-head"><b>Additional Certifications</b><span class="mono">3 <span class="chev">↓</span></span></summary>
       <ul class="certgroup-list mono">
         <li>NPTEL Cloud Computing <span>NPTEL</span></li>
         <li>Data Structures &amp; Algorithms in C++ <span>Coding Blocks</span></li>
         <li>Robot Localization with Python &amp; Particle Filters <span>Coursera</span></li>
       </ul>
-    </div>
+    </details>
   </section>
 
   <footer>
